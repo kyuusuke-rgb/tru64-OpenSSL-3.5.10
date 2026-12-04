@@ -1,0 +1,93 @@
+OpenSSL 3.5.10 / Tru64 UNIX V5.1B / Alpha
+Runtime Dependencies
+
+OpenSSL CLI
+-----------
+
+Installed binary:
+
+/usr/local/ssl35/bin/openssl
+
+odump -Dl reports the following runtime libraries:
+
+librt.so
+libpthread.so
+libmach.so
+libexc.so
+libc.so
+
+This OpenSSL build uses no-shared.
+
+The OpenSSL command-line application therefore does not require
+shared libcrypto.so or libssl.so libraries at runtime.
+
+Legacy Provider
+---------------
+
+Installed module:
+
+/usr/local/ssl35/lib/ossl-modules/legacy.so
+
+odump -Dl reports:
+
+librt.so
+libgcc_s.so.1
+libpthread.so
+libmach.so
+libexc.so
+libc.so
+
+GCC runtime
+-----------
+
+The Legacy Provider requires libgcc_s.so.1.
+
+The runtime library used for this build is:
+
+/usr/local/gcc485/lib/libgcc_s.so.1
+
+Size:
+
+137456 bytes
+
+odump -Dl on this library reports only:
+
+libc.so
+
+For redistribution, the GCC runtime library is bundled inside
+the OpenSSL installation prefix at:
+
+/usr/local/ssl35/lib/tru64-runtime/libgcc_s.so.1
+
+Runtime validation
+------------------
+
+Legacy Provider loading was tested using only the bundled GCC
+runtime directory plus the Tru64 system shared-library directory:
+
+LD_LIBRARY_PATH=/usr/local/ssl35/lib/tru64-runtime:/usr/shlib \
+/usr/local/ssl35/bin/openssl list -providers \
+  -provider legacy \
+  -provider default
+
+Result:
+
+Default Provider
+version: 3.5.10
+status: active
+
+Legacy Provider
+version: 3.5.10
+status: active
+
+providers rc=0
+
+Conclusion
+----------
+
+A separate GCC 4.8.5 installation is not required solely for
+loading the OpenSSL 3.5.10 Legacy Provider when the bundled
+libgcc_s.so.1 and the documented LD_LIBRARY_PATH are used.
+
+The main OpenSSL CLI itself depends only on Tru64 system
+libraries.

@@ -1,0 +1,25 @@
+Doing 2048 bits private rsa sign ops for 10s: 201 2048 bits private RSA sign ops in 9.93s
+Doing 2048 bits public rsa verify ops for 10s: 7359 2048 bits public RSA verify ops in 9.88s
+Doing 2048 bits public rsa encrypt ops for 10s: 6730 2048 bits public RSA encrypt ops in 9.83s
+Doing 2048 bits private rsa decrypt ops for 10s: 199 2048 bits private RSA decrypt ops in 9.93s
+Doing 256 bits sign ecdsa ops for 10s: 746 256 bits ECDSA sign ops in 9.90s
+Doing 256 bits verify ecdsa ops for 10s: 885 256 bits ECDSA verify ops in 9.90s
+Doing rsa2048 keygen ops for 10s: 3 rsa2048 KEM keygen ops in 15.02s
+Doing rsa2048 encaps ops for 10s: 6655 rsa2048 KEM encaps ops in 9.82s
+Doing rsa2048 decaps ops for 10s: 207 rsa2048 KEM decaps ops in 9.95s
+Doing rsa2048 keygen ops for 10s: 3 rsa2048 signature keygen ops in 10.28s
+Doing rsa2048 signs ops for 10s: 207 rsa2048 signature sign ops in 9.95s
+Doing rsa2048 verify ops for 10s: 7371 rsa2048 signature verify ops in 9.92s
+version: 3.5.10
+built on: Thu Dec  3 09:05:26 2026 UTC
+options: bn(64,64)
+compiler: /usr/local/gcc485/bin/gcc -std=c9x -pthread -O3 -DOPENSSL_PIC -D_XOPEN_SOURCE=500 -D_OSF_SOURCE -DOPENSSL_BUILDING_OPENSSL -DNDEBUG
+CPUINFO: N/A
+                   sign    verify    encrypt   decrypt   sign/s verify/s  encr./s  decr./s
+rsa  2048 bits 0.049420s 0.001343s 0.001461s 0.049916s     20.2    744.6    684.4     20.0
+                              sign    verify    sign/s verify/s
+ 256 bits ecdsa (nistp256)   0.0133s   0.0112s     75.4     89.4
+                               keygen    encaps    decaps keygens/s  encaps/s  decaps/s
+                    rsa2048 5.005556s 0.001475s 0.048068s       0.2     677.9      20.8
+                               keygen     signs    verify keygens/s    sign/s  verify/s
+                    rsa2048 3.427778s 0.048068s 0.001345s       0.3      20.8     743.3

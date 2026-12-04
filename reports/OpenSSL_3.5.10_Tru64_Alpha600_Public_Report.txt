@@ -1,0 +1,482 @@
+OpenSSL 3.5.10 for Tru64 UNIX V5.1B / Alpha
+Native Build, Runtime Validation, and Upstream Test Report
+
+Revision: Public Report Rev. 1
+Validation date: 2026-12-03 to 2026-12-04
+Platform: Physical Alpha600 / Tru64 UNIX V5.1B / Alpha EV56-class
+Compiler: GCC 4.8.5
+OpenSSL: 3.5.10 (1 Dec 2026)
+
+1. Overview
+
+This document records a native build and runtime validation of OpenSSL 3.5.10 on a physical Alpha system running Tru64 UNIX V5.1B.
+
+The build used GCC 4.8.5 and the upstream tru64-alpha-gcc configuration target. The native make -j1 build completed successfully with return code 0. 
+The resulting OpenSSL command-line application, libcrypto.a, libssl.a, Default Provider, and Legacy Provider were built and exercised on the physical 
+system.
+
+Runtime validation covered random generation, SHA-256 and SHA-512, AES-256-CBC with PBKDF2, RSA-2048, ECDSA P-256, X.509 certificate creation and 
+verification, provider loading, performance measurements, and a live TLS 1.3 handshake with GitHub.
+
+The complete upstream test suite also ran to its final summary: 349 recipe files and 4,018 tests in 11,324 wallclock seconds (approximately 3 hours 8 
+minutes 44 seconds). Four recipes reported failures. Investigation showed platform-specific differences involving Tru64 integer/time representation, 
+libc floating-point parsing, the 60 Hz process CPU timer used by speed test mode, and a Datagram BIO local-address capability mismatch. No broad 
+failure of the major cryptographic primitives was observed.
+
+2. Validated Build Environment
+
+Hardware / OS:
+- Physical Alpha600
+- Alpha EV56-class CPU
+- Tru64 UNIX V5.1B
+
+Toolchain:
+- GCC 4.8.5: /usr/local/gcc485/bin/gcc
+- Perl 5.20.3
+- ar: /usr/ccs/bin/ar
+- ranlib: /usr/ccs/bin/ranlib
+
+Source tree:
+- /work4/src/openssl-3.5.10
+
+Configuration:
+- target: tru64-alpha-gcc
+- build mode: no-shared
+- install prefix: /usr/local/ssl35
+- random seed option: --with-rand-seed=devrandom
+- relevant flags: -std=c9x -pthread -O3 -D_XOPEN_SOURCE=500 -D_OSF_SOURCE
+
+Configure command:
+
+perl ./Configure tru64-alpha-gcc no-shared \\
+  --with-rand-seed=devrandom \\
+  --prefix=/usr/local/ssl35 \\
+  AR=/usr/ccs/bin/ar \\
+  RANLIB=/usr/ccs/bin/ranlib
+
+3. Native Build Result
+
+The native build completed successfully using make -j1.
+
+Verified build outputs:
+- apps/openssl: 12,548,992 bytes
+- libcrypto.a: 22,203,882 bytes
+- libssl.a: 4,521,570 bytes
+- providers/legacy.so: 8,666,128 bytes
+
+Installed OpenSSL reports:
+
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+built on: Thu Dec 3 09:05:26 2026 UTC
+platform: tru64-alpha-gcc
+options: bn(64,64)
+OPENSSLDIR: /usr/local/ssl35/ssl
+ENGINESDIR: /usr/local/ssl35/lib/engines-3
+MODULESDIR: /usr/local/ssl35/lib/ossl-modules
+
+4. Tru64 Compatibility Changes
+
+4.1 ML-KEM UINT32_MAX Preprocessor Check
+
+crypto/ml_kem/ml_kem.c initially failed at:
+
+#if UINT_MAX < UINT32_MAX
+#error "Unsupported compiler: sizeof(unsigned int) < sizeof(uint32_t)"
+#endif
+
+On the physical system:
+- sizeof(unsigned int) = 4
+- sizeof(uint32_t) = 4
+- UINT_MAX = 4294967295
+- UINT32_MAX = 4294967295
+
+The actual integer widths were therefore valid.
+
+Tru64's inttypes.h does not provide INT32_MAX / UINT32_MAX in the include path used here. OpenSSL internal/numbers.h consequently supplies UINT32_MAX 
+using __MAXUINT__(uint32_t), an expression containing a C type cast. A minimal preprocessor test reproduced the false comparison when this expression 
+was used inside #if.
+
+A Tru64-specific guard was applied:
+
+Before:
+#if UINT_MAX < UINT32_MAX
+
+After:
+#if !defined(__osf__) && UINT_MAX < UINT32_MAX
+
+After this change, preprocessing completed successfully and crypto/ml_kem/libcrypto-lib-ml_kem.o built successfully.
+
+4.2 Legacy Provider Linker Library Selection
+
+While linking providers/legacy.so, the generated command used:
+
+-L. -lcrypto
+
+The Tru64 linker selected /usr/lib/libcrypto.a, resulting in multiply-defined OpenSSL symbols such as ERR_set_mark and ERR_pop_to_mark.
+
+Replacing only -lcrypto with the explicit build-tree archive:
+
+./libcrypto.a
+
+allowed providers/legacy.so to link successfully with rc=0. The resulting Legacy Provider was subsequently loaded by OpenSSL 3.5.10 and reported 
+status: active.
+
+4.3 Missing strtoimax() / strtoumax()
+
+Tru64 libc does not provide strtoimax() and strtoumax(). test/params_conversion_test.c consequently compiled with implicit-declaration warnings and 
+failed to link.
+
+The four affected calls were changed as follows:
+- strtoimax() -> strtol()
+- strtoumax() -> strtoul()
+
+Alpha/Tru64 uses 64-bit long and unsigned long, which provides the required width for the int32_t/int64_t/uint32_t/uint64_t conversion cases used by 
+this test.
+
+The public patch should change only the four call sites. An earlier broad textual replacement also modified VMS compatibility macros; those unrelated 
+changes should not be included in the published patch.
+
+4.4 Missing complex.h
+
+test/rsa_complex.c is a compile-time compatibility test for a possible conflict between the I macro from complex.h and declarations in openssl/rsa.h. 
+It is not an RSA cryptographic operation test.
+
+Tru64 does not provide complex.h. The test was excluded for __osf__, using the same general approach as the existing non-complex.h platform exception 
+in this test.
+
+5. Installed Runtime Validation
+
+OpenSSL 3.5.10 was installed under:
+
+/usr/local/ssl35
+
+Existing OpenSSL installations remain separate:
+- /usr/local/ssl and /usr/local/bin/openssl: OpenSSL 1.1.1
+- /usr/local/ssl3/bin/openssl: OpenSSL 3.1.8
+- /usr/local/ssl35/bin/openssl: OpenSSL 3.5.10
+
+This confirms that the three generations can coexist without replacing the existing default OpenSSL command.
+
+Provider validation:
+- Default Provider 3.5.10: active, rc=0
+- Legacy Provider 3.5.10: active, rc=0
+
+6. Cryptographic Functional Validation
+
+The following operations were validated on the physical Alpha system.
+
+RAND:
+- 32 random bytes generated as hexadecimal on three separate runs
+- all three outputs differed
+- rc=0 on all runs
+
+Digest:
+- SHA-256: PASS, rc=0
+- SHA-512: PASS, rc=0
+
+AES:
+- AES-256-CBC with PBKDF2 encryption: rc=0
+- decryption: rc=0
+- byte-for-byte comparison with original plaintext: cmp rc=0
+
+RSA:
+- RSA-2048 key generation: rc=0
+- public key extraction: rc=0
+- SHA-256 signature: rc=0
+- verification: Verified OK, rc=0
+
+ECDSA:
+- P-256 key generation: rc=0
+- public key extraction: rc=0
+- SHA-256/ECDSA signature: rc=0
+- verification: Verified OK, rc=0
+
+X.509:
+- self-signed certificate generation: rc=0
+- certificate parsing: rc=0
+- self-verification using the certificate as CAfile: OK, rc=0
+
+Before installation, X.509 generation required explicit use of apps/openssl.cnf because OPENSSLDIR pointed to the future installation prefix. After 
+installation, /usr/local/ssl35/ssl/openssl.cnf is present and certificate generation succeeds without the explicit build-tree configuration path.
+
+7. TLS 1.3 External Validation
+
+A live connection from the Physical Alpha600 to github.com:443 completed using OpenSSL 3.5.10.
+
+Observed negotiation:
+- Protocol: TLSv1.3
+- Cipher: TLS_AES_128_GCM_SHA256
+- Peer temporary key: X25519, 253 bits
+- Peer signature: ecdsa_secp256r1_sha256
+- TLS client return code: 0
+
+The handshake completed successfully.
+
+Certificate verification returned code 20 (unable to get local issuer certificate) because a public CA trust bundle had not yet been installed for 
+the /usr/local/ssl35 prefix. This is recorded separately from TLS handshake success.
+
+8. Performance Samples
+
+Representative OpenSSL 3.5.10 results on this physical Alpha system:
+- SHA-256, 16 KiB: 14.276 MB/s
+- AES-128-CBC, 16 KiB: 15.712 MB/s
+- AES-256-CBC, 16 KiB: 12.249 MB/s
+- RSA-2048: 20.2 sign/s, 744.6 verify/s
+- ECDSA P-256: 75.4 sign/s, 89.4 verify/s
+
+These figures are validation measurements for this specific hardware and build, not general performance guarantees for all Alpha systems.
+
+Earlier OpenSSL 3.1.8 measurements were taken under a compiler/build situation that included EV67-targeted GCC execution on EV56 hardware. Direct 
+percentage comparisons between those results and this OpenSSL 3.5.10 build should therefore be treated as reference-only until both releases are 
+rebuilt under identical EV56-targeted compiler conditions.
+
+9. Full Upstream Regression Test
+
+The complete upstream suite reached its final summary:
+
+Files=349, Tests=4018, 11324 wallclock secs
+Result: FAIL
+
+Total elapsed wallclock time was approximately 3 hours 8 minutes 44 seconds.
+
+Four recipes reported failures:
+- 03-test_params_api.t
+- 04-test_bio_dgram.t
+- 04-test_params_conversion.t
+- 20-test_speed.t
+
+The failures were investigated individually as described below.
+
+9.1 03-test_params_api.t
+
+The failure is in test_param_time_t. Differences occur in upper or unused bytes during parameter conversion, consistent with Tru64-specific sign 
+extension, zero extension, or object representation/initialization behavior.
+
+A closely related difference was already observed in the OpenSSL 3.1.8 Tru64 validation. This is not classified as failure of a cryptographic 
+primitive.
+
+9.2 04-test_params_conversion.t
+
+The test reaches native_types.txt line 336 and reports:
+
+extra characters at end 'inf' for double
+
+This matches the Tru64 libc floating-point string-conversion behavior previously observed with OpenSSL 3.1.8. It is classified as a libc conversion 
+difference rather than a cryptographic primitive failure.
+
+9.3 20-test_speed.t
+
+OpenSSL speed test mode intentionally limits each benchmark loop to one operation.
+
+On Tru64, app_tminterval() selects the times()/tms_utime implementation. sysconf(_SC_CLK_TCK) reports 60, giving a CPU-time resolution of 
+approximately 16.67 ms per tick.
+
+A direct reproduction was obtained:
+
+./apps/openssl speed -testmode -seconds 1 -bytes 16 -elapsed
+
+Doing md5 ops for 1s on 16 size blocks: 1 md5 ops in 0.00s
+Floating point exception (core dumped)
+direct rc=136
+
+One MD5 operation completes within a single Tru64 timer tick. START and STOP can therefore observe the same tms_utime value, producing time_used=0. 
+The subsequent rate calculation divides count by time_used and triggers SIGFPE on this platform.
+
+Normal openssl speed runs are unaffected and successfully produced measurements for SHA, AES, RSA, and ECDSA. This failure is classified as an 
+interaction between OpenSSL speed -testmode and the 60 Hz Tru64 process CPU timer, not as cryptographic performance failure.
+
+9.4 04-test_bio_dgram.t
+
+Direct execution reproduced the failure with the following matrix:
+- AF_INET, local=0: PASS
+- AF_INET6, local=0: SKIP (unavailable address family on this host configuration)
+- AF_INET, local=1: FAIL
+- AF_INET6, local=1: SKIP
+- test_bio_dgram_pair, all three iterations: PASS
+
+The failing AF_INET local=1 case reports:
+- dgram_sendmmsg: Destination address required
+- BIO routines: local address not available
+
+Tru64 headers define:
+- IP_RECVDSTADDR = 7
+- IPV6_PKTINFO = 110
+- IPV6_RECVPKTINFO = 121
+
+They do not define:
+- IP_PKTINFO
+- IP_SENDSRCADDR
+
+OpenSSL enables SUPPORT_LOCAL_ADDR when:
+
+(defined(IP_PKTINFO) || defined(IP_RECVDSTADDR)) && defined(IPV6_RECVPKTINFO) && !defined(_AIX)
+
+Tru64 therefore advertises SUPPORT_LOCAL_ADDR because IP_RECVDSTADDR and IPV6_RECVPKTINFO are present.
+
+However, the IPv4 pack_local() transmit path requires either IP_PKTINFO or IP_SENDSRCADDR to encode an explicit local/source address. Tru64 provides 
+neither. The receive-side destination-address capability is therefore being used to infer a send-side source-address capability that is not actually 
+available through these APIs.
+
+The normal IPv4 Datagram BIO path succeeds, and the paired Datagram BIO tests succeed. This failure is classified as a platform capability-detection 
+mismatch between OpenSSL 3.5.10 and Tru64 socket API semantics, not as a general Datagram BIO failure and not as a direct consequence of IPv6 being 
+disabled on the host.
+
+10. Runtime Dependencies
+
+/usr/local/ssl35/bin/openssl depends only on Tru64 system libraries:
+- librt.so
+- libpthread.so
+- libmach.so
+- libexc.so
+- libc.so
+
+The build uses no-shared, so the OpenSSL CLI does not require shared libcrypto or libssl libraries.
+
+/usr/local/ssl35/lib/ossl-modules/legacy.so depends on:
+- librt.so
+- libgcc_s.so.1
+- libpthread.so
+- libmach.so
+- libexc.so
+- libc.so
+
+The GCC 4.8.5 runtime library:
+
+/usr/local/gcc485/lib/libgcc_s.so.1
+
+is 137,456 bytes and itself depends only on Tru64 libc.so.
+
+For runtime redistribution it was copied to:
+
+/usr/local/ssl35/lib/tru64-runtime/libgcc_s.so.1
+
+Using only:
+
+LD_LIBRARY_PATH=/usr/local/ssl35/lib/tru64-runtime:/usr/shlib
+
+both the Default and Legacy Providers loaded successfully with rc=0. A separate GCC 4.8.5 installation is therefore not required solely for the 
+Legacy Provider when the bundled runtime library and documented library path are used.
+
+11. Runtime Archive
+
+The complete /usr/local/ssl35 installation prefix was packaged as:
+
+openssl-3.5.10-tru64-alpha-runtime.tar.gz
+
+Archive size:
+16,993,722 bytes
+
+The installed prefix contained 7,618 filesystem entries and occupied approximately 67,605 KiB before compression.
+
+Archive integrity:
+
+gzip -t openssl-3.5.10-tru64-alpha-runtime.tar.gz
+Result: rc=0
+
+SHA-256:
+66097ab97546a9db502dc9271bc063f4f3eb8a0cc7abf58d4ecd863880668a90
+
+The digest was independently calculated using both sha256sum and the newly installed OpenSSL 3.5.10 command, and both values matched.
+
+Archive top-level layout begins with:
+
+ssl35/
+  bin/
+  include/
+  lib/
+    libcrypto.a
+    libssl.a
+    pkgconfig/
+    cmake/OpenSSL/
+    ossl-modules/
+      legacy.so
+    tru64-runtime/
+      libgcc_s.so.1
+  ssl/
+    openssl.cnf
+
+12. Coexistence With Existing OpenSSL Versions
+
+The validation host retains multiple separate OpenSSL installations:
+
+/usr/local/bin/openssl       -> OpenSSL 1.1.1
+/usr/local/ssl/bin/openssl   -> OpenSSL 1.1.1
+/usr/local/ssl3/bin/openssl  -> OpenSSL 3.1.8
+/usr/local/ssl35/bin/openssl -> OpenSSL 3.5.10
+
+Installing OpenSSL 3.5.10 under /usr/local/ssl35 did not replace the existing default OpenSSL command.
+
+13. Recommended Installation of the Runtime Archive
+
+Review the archive before installation. To install under /usr/local:
+
+cd /usr/local
+gzip -dc /path/to/openssl-3.5.10-tru64-alpha-runtime.tar.gz | tar xf -
+
+For Legacy Provider support, set:
+
+LD_LIBRARY_PATH=/usr/local/ssl35/lib/tru64-runtime:/usr/shlib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH
+
+Verify:
+
+/usr/local/ssl35/bin/openssl version -a
+/usr/local/ssl35/bin/openssl list -providers
+/usr/local/ssl35/bin/openssl list -providers \\
+  -provider legacy \\
+  -provider default
+
+A public CA trust bundle is not included. Install or reference a current CA bundle before expecting public certificate verification to succeed.
+
+14. Repository Publication Recommendations
+
+Recommended repository contents:
+- README.md
+- clean Tru64 compatibility patches
+- configure command and build-environment notes
+- native build log
+- complete upstream test-suite log
+- focused speed test-mode reproduction log
+- focused BIO Datagram reproduction log
+- TLS 1.3 connection log
+- performance logs
+- runtime dependency records
+- runtime file list
+- SHA-256 checksum
+- this public technical report
+
+The runtime tar.gz is better distributed as a GitHub Release asset rather than committed directly into Git history.
+
+15. Validation Status
+
+Confirmed:
+- Native OpenSSL 3.5.10 build completed on Physical Alpha600 / Tru64 V5.1B.
+- Installed OpenSSL 3.5.10 command runs successfully.
+- Default and Legacy Providers load successfully.
+- RAND, SHA-2, AES, RSA, ECDSA, and X.509 functional paths were validated.
+- A live TLS 1.3 handshake with GitHub completed successfully.
+- The full upstream regression suite reached its final summary: 349 recipe files / 4,018 tests.
+- All four failing recipes were investigated and classified.
+- The 20-test_speed.t failure was reproduced as a 60 Hz CPU-timer/testmode interaction.
+- The 04-test_bio_dgram.t failure was narrowed to the explicit IPv4 local/source-address capability path.
+- Installed runtime dependencies were recorded.
+- A self-contained runtime prefix was created with the required GCC runtime library for Legacy Provider support.
+- The runtime archive passed gzip integrity verification and has a recorded SHA-256 checksum.
+
+Not yet completed:
+- Public CA trust-store installation and successful -verify_return_error validation against GitHub.
+- Validation of the runtime archive on a second independent Tru64 system or a clean isolated installation target.
+- Optional upstream reporting of the Tru64 Datagram BIO capability-detection issue.
+
+16. Conclusion
+
+OpenSSL 3.5.10 can be built natively and used as a functional cryptographic stack on Physical Alpha hardware running Tru64 UNIX V5.1B with GCC 4.8.5.
+
+The native build completed successfully, the installed CLI and both Default and Legacy Providers operate, major cryptographic paths were exercised, 
+and a real TLS 1.3 connection to GitHub completed. The full upstream suite executed 4,018 tests across 349 recipe files. Four recipe failures 
+remained, but each was investigated and traced to identifiable Tru64 platform or test-harness differences rather than a broad failure of the 
+cryptographic implementation.
+
+The resulting /usr/local/ssl35 runtime was packaged with the GCC runtime dependency needed by the Legacy Provider, integrity-checked, and assigned a 
+SHA-256 checksum. This package can serve as a modern OpenSSL 3.5 LTS cryptographic base for additional Tru64/Alpha software ports.
+

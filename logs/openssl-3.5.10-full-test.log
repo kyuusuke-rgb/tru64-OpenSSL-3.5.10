@@ -1,0 +1,581 @@
+"make" depend && "make" _tests
+make[1]: Entering directory '/work4/src/openssl-3.5.10'
+make[1]: Leaving directory '/work4/src/openssl-3.5.10'
+make[1]: Entering directory '/work4/src/openssl-3.5.10'
+"make" run_tests
+make[2]: Entering directory '/work4/src/openssl-3.5.10'
+( SRCTOP=. \
+  BLDTOP=. \
+  PERL="perl" \
+  FIPSKEY="f4556650ac31d35461610bac4ed81b1a181b2d8a43ea2854cbae22ca74560813" \
+  EXE_EXT= \
+  perl ./test/run_tests.pl  )
+00-prep_fipsmodule_cnf.t .. skipped: FIPS module config file only supported in a fips build
+Files=1, Tests=0,  3 wallclock secs ( 0.15 usr  0.05 sys +  2.97 cusr  0.43 csys =  3.60 CPU)
+Result: NOTESTS
+01-test_abort.t ......................... ok
+01-test_fipsmodule_cnf.t ................ skipped: Test only supported in a fips build
+01-test_sanity.t ........................ ok
+01-test_symbol_presence.t ............... ok
+01-test_test.t .......................... ok
+02-test_byteorder.t ..................... ok
+02-test_conf_parse_list.t ............... ok
+02-test_errstr.t ........................ ok
+02-test_internal_context.t .............. ok
+02-test_internal_ctype.t ................ ok
+02-test_internal_exts.t ................. ok
+02-test_internal_keymgmt.t .............. ok
+02-test_internal_provider.t ............. ok
+02-test_lhash.t ......................... ok
+02-test_list.t .......................... ok
+02-test_localetest.t .................... ok
+02-test_ordinals.t ...................... ok
+02-test_priority_queue.t ................ ok
+02-test_rbtree.t ........................ ok
+02-test_safe_math.t ..................... ok
+02-test_sparse_array.t .................. ok
+02-test_stack.t ......................... ok
+02-test_strtoul.t ....................... ok
+02-test_time.t .......................... ok
+02-test_windows_registry.t .............. skipped: Windows registry tests are only available on windows
+03-test_evp_extra_ml_kem.t .............. ok
+03-test_exdata.t ........................ ok
+03-test_fipsinstall.t ................... skipped: Test only supported in a fips build
+03-test_internal_asn1.t ................. ok
+03-test_internal_asn1_dsa.t ............. ok
+03-test_internal_bn.t ................... ok
+03-test_internal_chacha.t ............... ok
+03-test_internal_curve448.t ............. ok
+03-test_internal_ec.t ................... ok
+03-test_internal_ffc.t .................. ok
+03-test_internal_mdc2.t ................. ok
+03-test_internal_ml_kem.t ............... ok
+03-test_internal_modes.t ................ ok
+03-test_internal_namemap.t .............. ok
+03-test_internal_poly1305.t ............. ok
+03-test_internal_rsa_sp800_56b.t ........ ok
+03-test_internal_siphash.t .............. ok
+03-test_internal_sm2.t .................. ok
+03-test_internal_sm3.t .................. ok
+03-test_internal_sm4.t .................. ok
+03-test_internal_ssl_cert_table.t ....... ok
+03-test_internal_x509.t ................. ok
+
+        # ERROR: (memory) 'buf == cmp' failed @ test/params_api_test.c:157
+        # --- buf
+        # +++ cmp
+        # 0000:-3065fae4ffffffff
+        # 0000:+3065fae481000000
+        #               ^^^^^^^^
+        # 
+        # 00601BC0FF030000:error:078C0102:common libcrypto routines:OSSL_PARAM_get_int32:passed a null parameter:crypto/params.c:400:
+        # OPENSSL_TEST_RAND_SEED=1796311543
+        not ok 107 - iteration 9
+# ------------------------------------------------------------------------------
+        # ERROR: (memory) 'buf == cmp' failed @ test/params_api_test.c:157
+        # --- buf
+        # +++ cmp
+        # 0000:-d176011b00000000
+        # 0000:+d176011bcd000000
+        #               ^^      
+        # 
+        # 00601BC0FF030000:error:078C0102:common libcrypto routines:OSSL_PARAM_get_int32:passed a null parameter:crypto/params.c:400:
+        # OPENSSL_TEST_RAND_SEED=1796311543
+        not ok 108 - iteration 10
+# ------------------------------------------------------------------------------
+        # ERROR: (memory) 'buf == cmp' failed @ test/params_api_test.c:157
+        # --- buf
+        # +++ cmp
+        # 0000:-59b21ae9ffffffff
+        # 0000:+59b21ae92ad84640
+        #               ^^^^^^^^
+        # 
+        # 00601BC0FF030000:error:078C0102:common libcrypto routines:OSSL_PARAM_get_int32:passed a null parameter:crypto/params.c:400:
+        # OPENSSL_TEST_RAND_SEED=1796311543
+        not ok 109 - iteration 11
+# ------------------------------------------------------------------------------
+        # ERROR: (memory) 'buf == cmp' failed @ test/params_api_test.c:157
+        # --- buf
+        # +++ cmp
+        # 0000:-b4aebdb4ffffffff
+        # 0000:+b4aebdb4dd04b14c
+        #               ^^^^^^^^
+        # 
+        # 00601BC0FF030000:error:078C0102:common libcrypto routines:OSSL_PARAM_get_int32:passed a null parameter:crypto/params.c:400:
+        # OPENSSL_TEST_RAND_SEED=1796311543
+        not ok 110 - iteration 12
+# ------------------------------------------------------------------------------
+        # ERROR: (memory) 'buf == cmp' failed @ test/params_api_test.c:157
+        # --- buf
+        # +++ cmp
+        # 0000:-61e87e3100000000
+        # 0000:+61e87e31e933833d
+        #               ^^^^^^^^
+        # 
+        # 00601BC0FF030000:error:078C0102:common libcrypto routines:OSSL_PARAM_get_int32:passed a null parameter:crypto/params.c:400:
+        # OPENSSL_TEST_RAND_SEED=1796311543
+        not ok 111 - iteration 13
+# ------------------------------------------------------------------------------
+        # ERROR: (memory) 'buf == cmp' failed @ test/params_api_test.c:157
+        # --- buf
+        # +++ cmp
+        # 0000:-ee6e8bc3ffffffff
+        # 0000:+ee6e8bc3eccf37cc
+        #               ^^^^^^^^
+        # 
+        # 00601BC0FF030000:error:078C0102:common libcrypto routines:OSSL_PARAM_get_int32:passed a null parameter:crypto/params.c:400:
+        # OPENSSL_TEST_RAND_SEED=1796311543
+        not ok 112 - iteration 14
+# ------------------------------------------------------------------------------
+    # OPENSSL_TEST_RAND_SEED=1796311543
+    not ok 8 - test_param_time_t
+# ------------------------------------------------------------------------------
+../../util/wrap.pl ../../test/params_api_test => 1
+not ok 1 - running params_api_test
+# ------------------------------------------------------------------------------
+#   Failed test 'running params_api_test'
+#   at /work4/src/openssl-3.5.10/util/perl/OpenSSL/Test/Simple.pm line 77.
+# Looks like you failed 1 test of 1.03-test_params_api.t .................... 
+Dubious, test returned 1 (wstat 256, 0x100)
+Failed 1/1 subtests 
+03-test_property.t ...................... ok
+03-test_ui.t ............................ ok
+04-test_asn1_decode.t ................... ok
+04-test_asn1_encode.t ................... ok
+04-test_asn1_parse.t .................... ok
+04-test_asn1_stable_parse.t ............. ok
+04-test_asn1_string_table.t ............. ok
+04-test_bio_callback.t .................. ok
+04-test_bio_core.t ...................... ok
+
+        # INFO:  @ test/bio_dgram_test.c:120
+        # # Testing with AF_INET, local=1
+        # 
+        # ERROR: (bool) 'do_sendmmsg(b1, tx_msg, 2, 0, &num_processed) == true' failed @ test/bio_dgram_test.c:277
+        # false
+        # 00601BC0FF030000:error:80000027:system library:dgram_sendmmsg:Destination address required:crypto/bio/bss_dgram.c:1453:
+        # 00601BC0FF030000:error:1000006F:BIO routines:dgram_sendmmsg:local address not available:crypto/bio/bss_dgram.c:1439:
+        # 00601BC0FF030000:error:1000006F:BIO routines:dgram_sendmmsg:local address not available:crypto/bio/bss_dgram.c:1445:
+        # OPENSSL_TEST_RAND_SEED=1796311577
+        not ok 3 - iteration 3
+# ------------------------------------------------------------------------------
+    # OPENSSL_TEST_RAND_SEED=1796311577
+    not ok 1 - test_bio_dgram
+# ------------------------------------------------------------------------------
+../../util/wrap.pl ../../test/bio_dgram_test => 1
+not ok 1 - running bio_dgram_test
+# ------------------------------------------------------------------------------
+#   Failed test 'running bio_dgram_test'
+#   at /work4/src/openssl-3.5.10/util/perl/OpenSSL/Test/Simple.pm line 77.
+# Looks like you failed 1 test of 1.04-test_bio_dgram.t ..................... 
+Dubious, test returned 1 (wstat 256, 0x100)
+Failed 1/1 subtests 
+04-test_bio_tfo.t ....................... skipped: This test requires enable-tfo
+04-test_bioprint.t ...................... ok
+04-test_conf.t .......................... ok
+04-test_encoder_decoder.t ............... ok
+04-test_encoder_decoder_legacy.t ........ ok
+04-test_err.t ........................... ok
+04-test_hexstring.t ..................... ok
+04-test_membio.t ........................ ok
+04-test_nodefltctx.t .................... ok
+04-test_param_build.t ................... ok
+04-test_params.t ........................ ok
+
+        # INFO:  @ test/testutil/stanza.c:21
+        # Reading ../../test/recipes/04-test_params_conversion_data/native_types.txt
+        # INFO:  @ test/params_conversion_test.c:122
+        # Line 336: extra characters at end 'inf' for double
+        # INFO:  @ test/testutil/stanza.c:33
+        # Completed 0 tests with 0 errors and 0 skipped
+        # OPENSSL_TEST_RAND_SEED=1796311739
+        not ok 1 - iteration 1
+# ------------------------------------------------------------------------------
+    # OPENSSL_TEST_RAND_SEED=1796311739
+    not ok 1 - run_param_file_tests
+# ------------------------------------------------------------------------------
+../../util/wrap.pl ../../test/params_conversion_test ../../test/recipes/04-test_params_conversion_data/native_types.txt => 1
+not ok 1 - running params_conversion_test native_types.txt
+# ------------------------------------------------------------------------------
+#   Failed test 'running params_conversion_test native_types.txt'
+#   at test/recipes/04-test_params_conversion.t line 21.
+# Looks like you failed 1 test of 1.04-test_params_conversion.t ............. 
+Dubious, test returned 1 (wstat 256, 0x100)
+Failed 1/1 subtests 
+04-test_pem_read_depr.t ................. ok
+04-test_pem_reading.t ................... ok
+04-test_provfetch.t ..................... ok
+04-test_provider.t ...................... ok
+04-test_provider_default_search_path.t .. ok
+04-test_provider_fallback.t ............. ok
+04-test_provider_pkey.t ................. ok
+04-test_punycode.t ...................... ok
+04-test_upcalls.t ....................... ok
+05-test_bf.t ............................ ok
+05-test_cast.t .......................... ok
+05-test_cmac.t .......................... ok
+05-test_des.t ........................... ok
+05-test_hmac.t .......................... ok
+05-test_idea.t .......................... ok
+05-test_pbe.t ........................... ok
+05-test_rand.t .......................... ok
+05-test_rc2.t ........................... ok
+05-test_rc4.t ........................... ok
+05-test_rc5.t ........................... skipped: rc5 is not supported by this OpenSSL build
+06-test_algorithmid.t ................... ok
+06-test_rdcpu_sanity.t .................. ok
+07-test_bio_comp.t ...................... skipped: No compression algorithms
+10-test_bn.t ............................ ok
+10-test_exp.t ........................... ok
+15-test_dh.t ............................ ok
+15-test_dsa.t ........................... ok
+15-test_dsaparam.t ...................... ok
+15-test_ec.t ............................ ok
+15-test_ecdsa.t ......................... ok
+15-test_ecparam.t ....................... ok
+15-test_gendh.t ......................... ok
+15-test_gendhparam.t .................... ok
+15-test_gendsa.t ........................ ok
+15-test_genec.t ......................... ok
+15-test_genpkey.t ....................... ok
+15-test_genrsa.t ........................ ok
+15-test_gensm2.t ........................ ok
+15-test_ml_dsa_codecs.t ................. ok
+15-test_ml_kem_codecs.t ................. ok
+15-test_mp_rsa.t ........................ ok
+15-test_out_option.t .................... ok
+15-test_pkey.t .......................... ok
+15-test_rsa.t ........................... ok
+15-test_rsaoaep.t ....................... ok
+15-test_rsapss.t ........................ ok
+15-test_rsax931.t ....................... ok
+15-test_sha.t ........................... ok
+20-test_app.t ........................... ok
+20-test_app_s_client.t .................. ok
+20-test_cli_fips.t ...................... skipped: Test only supported in a fips build with security checks
+20-test_cli_list.t ...................... ok
+20-test_dgst.t .......................... ok
+20-test_dhparam.t ....................... ok
+20-test_dhparam_check.t ................. ok
+20-test_enc.t ........................... ok
+20-test_enc_more.t ...................... ok
+20-test_kdf.t ........................... ok
+20-test_legacy_okay.t ................... ok
+20-test_mac.t ........................... ok
+20-test_nocache.t ....................... ok
+20-test_passwd.t ........................ ok
+20-test_pkeyutl.t ....................... ok
+20-test_rand_config.t ................... ok
+
+Doing md5 ops for 3s on 16 size blocks: 1 md5 ops in 0.02s
+Doing md5 ops for 3s on 64 size blocks: 1 md5 ops in 0.00s
+../../util/wrap.pl ../../apps/openssl speed -testmode => 136
+not ok 1 - Simple test of all speed algorithms
+# ------------------------------------------------------------------------------
+Doing md5 ops for 3s on 16 size blocks: 1 md5 ops in 0.00s
+../../util/wrap.pl ../../apps/openssl speed -testmode -misalign 1 => 136
+not ok 3 - Test the misalign option
+# ------------------------------------------------------------------------------
+Doing rsa512 keygen ops for 10s: 1 rsa512 KEM keygen ops in 0.12s
+Doing rsa512 encaps ops for 10s: 1 rsa512 KEM encaps ops in 0.00s
+../../util/wrap.pl ../../apps/openssl speed -testmode -kem-algorithms => 136
+not ok 5 - Test the kem-algorithms option
+# ------------------------------------------------------------------------------
+#   Failed test 'Test the kem-algorithms option'
+#   at test/recipes/20-test_speed.t line 55.
+Doing rsa512 keygen ops for 10s: 1 rsa512 signature keygen ops in 0.12s
+Doing rsa512 signs ops for 10s: 1 rsa512 signature sign ops in 0.00s
+../../util/wrap.pl ../../apps/openssl speed -testmode -signature-algorithms => 136
+not ok 6 - Test the signature-algorithms option
+# ------------------------------------------------------------------------------
+#   Failed test 'Test the signature-algorithms option'
+#   at test/recipes/20-test_speed.t line 58.
+Doing 1024 bits private rsa sign ops for 10s: 1 1024 bits private RSA sign ops in 0.00s
+../../util/wrap.pl ../../apps/openssl speed -testmode -primes 3 rsa1024 => 136
+not ok 7 - Test the primes option
+# ------------------------------------------------------------------------------
+#   Failed test 'Test the primes option'
+#   at test/recipes/20-test_speed.t line 61.
++DT:md5:3:16
++R:1:md5:0.000000
+../../util/wrap.pl ../../apps/openssl speed -testmode -mr => 136
+not ok 8 - Test the mr option
+# ------------------------------------------------------------------------------
+#   Failed test 'Test the mr option'
+#   at test/recipes/20-test_speed.t line 64.
+Doing AES-128-CBC ops for 3s on 16 size blocks: 1 AES-128-CBC ops in 0.00s
+../../util/wrap.pl ../../apps/openssl speed -testmode -decrypt -evp aes-128-cbc => 136
+not ok 9 - Test the decrypt and evp options
+# ------------------------------------------------------------------------------
+#   Failed test 'Test the decrypt and evp options'
+#   at test/recipes/20-test_speed.t line 67.
+Doing sha256 ops for 3s on 16 size blocks: 1 sha256 ops in 0.00s
+../../util/wrap.pl ../../apps/openssl speed -testmode -evp sha256 => 136
+not ok 10 - Test the evp option with a digest
+# ------------------------------------------------------------------------------
+#   Failed test 'Test the evp option with a digest'
+#   at test/recipes/20-test_speed.t line 70.
+Doing hmac(sha256) ops for 3s on 16 size blocks: 1 hmac(sha256) ops in 0.00s
+../../util/wrap.pl ../../apps/openssl speed -testmode -hmac sha256 => 136
+not ok 11 - Test the hmac option
+# ------------------------------------------------------------------------------
+#   Failed test 'Test the hmac option'
+#   at test/recipes/20-test_speed.t line 73.
+Doing cmac(aes-128-cbc) ops for 3s on 16 size blocks: 1 cmac(aes-128-cbc) ops in 0.00s
+../../util/wrap.pl ../../apps/openssl speed -testmode -cmac aes-128-cbc => 136
+not ok 12 - Test the cmac option
+# ------------------------------------------------------------------------------
+#   Failed test 'Test the cmac option'
+#   at test/recipes/20-test_speed.t line 80.
+Doing AES-128-GCM ops for 3s on 2 size blocks: 1 AES-128-GCM ops in 0.00s
+../../util/wrap.pl ../../apps/openssl speed -testmode -aead -evp aes-128-gcm => 136
+not ok 13 - Test the aead and evp options
+# ------------------------------------------------------------------------------
+You have chosen to measure elapsed time instead of user CPU time.
+Doing md5 ops for 1s on 16 size blocks: 1 md5 ops in 0.00s
+../../util/wrap.pl ../../apps/openssl speed -testmode -seconds 1 -bytes 16 -elapsed => 136
+not ok 16 - Test the seconds, bytes and elapsed options
+# ------------------------------------------------------------------------------
+# Looks like you failed 12 tests of 25.20-test_speed.t ......................... 
+Dubious, test returned 12 (wstat 3072, 0xc00)
+Failed 12/25 subtests 
+	(less 2 skipped subtests: 11 okay)
+20-test_spkac.t ......................... ok
+25-test_crl.t ........................... ok
+25-test_d2i.t ........................... ok
+25-test_eai_data.t ...................... ok
+25-test_pkcs7.t ......................... ok
+25-test_pkcs8.t ......................... ok
+25-test_req.t ........................... ok
+25-test_rusext.t ........................ ok
+25-test_sid.t ........................... ok
+25-test_verify.t ........................ ok
+25-test_verify_store.t .................. ok
+25-test_x509.t .......................... ok
+30-test_acvp.t .......................... skipped: ACVP is not supported by this test
+30-test_aesgcm.t ........................ ok
+30-test_afalg.t ......................... skipped: test_afalg not supported for this build
+30-test_defltfips.t ..................... ok
+30-test_engine.t ........................ ok
+30-test_evp.t ........................... ok
+30-test_evp_byname.t .................... ok
+30-test_evp_extra.t ..................... ok
+30-test_evp_fetch_prov.t ................ ok
+30-test_evp_kdf.t ....................... ok
+30-test_evp_libctx.t .................... ok
+30-test_evp_pkey_dhkem.t ................ ok
+30-test_evp_pkey_dparam.t ............... ok
+30-test_evp_pkey_provided.t ............. ok
+30-test_evp_skey.t ...................... ok
+30-test_evp_xof.t ....................... ok
+30-test_hpke.t .......................... ok
+30-test_ml_dsa.t ........................ ok
+30-test_pairwise_fail.t ................. skipped: These tests are unsupported in a non fips build
+30-test_pbelu.t ......................... ok
+30-test_pkey_meth.t ..................... ok
+30-test_pkey_meth_kdf.t ................. ok
+30-test_prov_config.t ................... ok
+30-test_provider_status.t ............... ok
+30-test_slh_dsa.t ....................... ok
+40-test_rehash.t ........................ ok
+60-test_x509_acert.t .................... ok
+60-test_x509_check_cert_pkey.t .......... ok
+60-test_x509_dup_cert.t ................. ok
+60-test_x509_load_cert_file.t ........... ok
+60-test_x509_req.t ...................... ok
+60-test_x509_store.t .................... ok
+60-test_x509_time.t ..................... ok
+61-test_bio_addr.t ...................... ok
+61-test_bio_meth.t ...................... ok
+61-test_bio_prefix.t .................... ok
+61-test_bio_pw_callback.t ............... ok
+61-test_bio_readbuffer.t ................ ok
+65-test_cmp_asn.t ....................... ok
+65-test_cmp_client.t .................... ok
+65-test_cmp_ctx.t ....................... ok
+65-test_cmp_hdr.t ....................... ok
+65-test_cmp_msg.t ....................... ok
+65-test_cmp_protect.t ................... ok
+65-test_cmp_server.t .................... ok
+65-test_cmp_status.t .................... ok
+65-test_cmp_vfy.t ....................... ok
+66-test_ossl_store.t .................... ok
+70-test_asyncio.t ....................... ok
+70-test_bad_dtls.t ...................... ok
+70-test_certtypeext.t ................... skipped: test_certtypeext needs the dynamic engine feature enabled
+70-test_clienthello.t ................... ok
+70-test_comp.t .......................... skipped: test_comp needs the dynamic engine feature enabled
+70-test_key_share.t ..................... skipped: test_key_share needs the dynamic engine feature enabled
+70-test_npn.t ........................... skipped: test_npn needs the dynamic engine feature enabled
+70-test_packet.t ........................ ok
+70-test_quic_cfq.t ...................... ok
+70-test_quic_fc.t ....................... ok
+70-test_quic_fifd.t ..................... ok
+70-test_quic_lcidm.t .................... ok
+70-test_quic_multistream.t .............. ok
+70-test_quic_qlog.t ..................... ok
+70-test_quic_radix.t .................... ok
+70-test_quic_rcidm.t .................... ok
+70-test_quic_record.t ................... ok
+70-test_quic_srtm.t ..................... ok
+70-test_quic_stream.t ................... ok
+70-test_quic_tserver.t .................. ok
+70-test_quic_txp.t ...................... ok
+70-test_quic_txpim.t .................... ok
+70-test_quic_wire.t ..................... ok
+70-test_recordlen.t ..................... ok
+70-test_renegotiation.t ................. skipped: test_renegotiation needs the dynamic engine feature enabled
+70-test_rio_poll_builder.t .............. ok
+70-test_servername.t .................... ok
+70-test_sslcbcpadding.t ................. skipped: test_sslcbcpadding needs the dynamic engine feature enabled
+70-test_sslcertstatus.t ................. skipped: test_sslcertstatus needs the dynamic engine feature enabled
+70-test_sslextension.t .................. skipped: test_sslextension needs the dynamic engine feature enabled
+70-test_sslkeylogfile.t ................. skipped: test_sslkeylogfile requires SSLKEYLOGFILE support
+70-test_sslmessages.t ................... skipped: test_sslmessages needs the dynamic engine feature enabled
+70-test_sslrecords.t .................... skipped: test_sslrecords needs the dynamic engine feature enabled
+70-test_sslsessiontick.t ................ skipped: test_sslsessiontick needs the dynamic engine feature enabled
+70-test_sslsigalgs.t .................... skipped: test_sslsigalgs needs the dynamic engine feature enabled
+70-test_sslsignature.t .................. skipped: test_sslsignature needs the dynamic engine feature enabled
+70-test_sslskewith0p.t .................. skipped: test_sslskewith0p needs the dynamic engine feature enabled
+70-test_sslversions.t ................... skipped: test_sslversions needs the dynamic engine feature enabled
+70-test_sslvertol.t ..................... skipped: test_sslvertol needs the dynamic engine feature enabled
+70-test_tls13alerts.t ................... skipped: test_tls13alerts needs the dynamic engine feature enabled
+70-test_tls13certcomp.t ................. skipped: test_tls13certcomp needs the dynamic engine feature enabled
+70-test_tls13cookie.t ................... skipped: test_tls13cookie needs the dynamic engine feature enabled
+70-test_tls13downgrade.t ................ skipped: test_tls13downgrade needs the dynamic engine feature enabled
+70-test_tls13groupselection.t ........... ok
+70-test_tls13hrr.t ...................... skipped: test_tls13hrr needs the dynamic engine feature enabled
+70-test_tls13kexmodes.t ................. skipped: test_tls13kexmodes needs the dynamic engine feature enabled
+70-test_tls13messages.t ................. skipped: test_tls13messages needs the dynamic engine feature enabled
+70-test_tls13psk.t ...................... skipped: test_tls13psk needs the dynamic engine feature enabled
+70-test_tls13ticket.t ................... ok
+70-test_tlsextms.t ...................... skipped: test_tlsextms needs the dynamic engine feature enabled
+70-test_verify_extra.t .................. ok
+70-test_wpacket.t ....................... ok
+71-test_ssl_ctx.t ....................... ok
+75-test_json_enc.t ...................... ok
+75-test_quic_ackm.t ..................... ok
+75-test_quic_cc.t ....................... ok
+75-test_quic_srt_gen.t .................. ok
+75-test_quicapi.t ....................... ok
+79-test_http.t .......................... ok
+80-test_ca.t ............................ ok
+80-test_ca_internals.t .................. ok
+80-test_cipherbytes.t ................... ok
+80-test_cipherlist.t .................... ok
+80-test_ciphername.t .................... ok
+80-test_cmp_http.t ...................... ok
+80-test_cms.t ........................... ok
+80-test_cmsapi.t ........................ ok
+80-test_ct.t ............................ ok
+80-test_dane.t .......................... ok
+80-test_dtls.t .......................... ok
+80-test_dtls_mtu.t ...................... ok
+80-test_dtlsv1listen.t .................. ok
+80-test_ocsp.t .......................... ok
+80-test_pkcs12.t ........................ ok
+80-test_policy_tree.t ................... ok
+80-test_ssl_new.t ....................... ok
+80-test_ssl_old.t ....................... ok
+80-test_ssl_test_ctx.t .................. ok
+80-test_sslcorrupt.t .................... ok
+80-test_tsa.t ........................... ok
+80-test_x509aux.t ....................... ok
+81-test_cmp_cli.t ....................... ok
+82-test_ocsp_cert_chain.t ............... ok
+82-test_tfo_cli.t ....................... skipped: test_tfo_cli needs tfo enabled
+90-test_asn1_time.t ..................... ok
+90-test_async.t ......................... ok
+90-test_bio_base64.t .................... ok
+90-test_bio_enc.t ....................... ok
+90-test_bio_memleak.t ................... ok
+90-test_cert_comp.t ..................... skipped: Certificate compression is disabled in this OpenSSL build
+90-test_constant_time.t ................. ok
+90-test_fatalerr.t ...................... ok
+90-test_fipsload.t ...................... skipped: Test is disabled with disabled fips
+90-test_gmdiff.t ........................ ok
+90-test_ige.t ........................... ok
+90-test_includes.t ...................... ok
+90-test_memleak.t ....................... ok
+90-test_overhead.t ...................... ok
+90-test_quicfaults.t .................... ok
+90-test_rpk.t ........................... ok
+90-test_secmem.t ........................ ok
+90-test_shlibload.t ..................... skipped: Test only supported in a shared build
+90-test_srp.t ........................... ok
+90-test_sslapi.t ........................ ok
+90-test_sslbuffers.t .................... ok
+90-test_store.t ......................... ok
+90-test_store_cases.t ................... ok
+90-test_sysdefault.t .................... ok
+90-test_threads.t ....................... ok
+90-test_time_offset.t ................... ok
+90-test_tls13ccs.t ...................... ok
+90-test_tls13encryption.t ............... ok
+90-test_tls13secrets.t .................. skipped: test_tls13secrets is not supported in this build
+90-test_trace_api.t ..................... ok
+90-test_v3name.t ........................ ok
+91-test_pkey_check.t .................... ok
+95-test_external_cf_quiche.t ............ skipped: No external tests in this configuration
+95-test_external_gost_engine.t .......... skipped: No external tests in this configuration
+95-test_external_krb5.t ................. skipped: No external tests in this configuration
+95-test_external_oqsprovider.t .......... skipped: No external tests in this configuration
+95-test_external_pkcs11_provider.t ...... skipped: No external tests in this configuration
+95-test_external_pyca.t ................. skipped: No external tests in this configuration
+95-test_external_tlsfuzzer.t ............ skipped: No external tests in this configuration
+99-test_ecstress.t ...................... ok
+99-test_fuzz_acert.t .................... ok
+99-test_fuzz_asn1.t ..................... ok
+99-test_fuzz_asn1parse.t ................ ok
+99-test_fuzz_bignum.t ................... ok
+99-test_fuzz_bndiv.t .................... ok
+99-test_fuzz_client.t ................... ok
+99-test_fuzz_cmp.t ...................... ok
+99-test_fuzz_cms.t ...................... ok
+99-test_fuzz_conf.t ..................... ok
+99-test_fuzz_crl.t ...................... ok
+99-test_fuzz_ct.t ....................... ok
+99-test_fuzz_decoder.t .................. ok
+99-test_fuzz_dtlsclient.t ............... ok
+99-test_fuzz_dtlsserver.t ............... ok
+99-test_fuzz_hashtable.t ................ ok
+99-test_fuzz_ml-dsa.t ................... ok
+99-test_fuzz_ml-kem.t ................... ok
+99-test_fuzz_pem.t ...................... ok
+99-test_fuzz_provider.t ................. ok
+99-test_fuzz_punycode.t ................. ok
+99-test_fuzz_quic_client.t .............. ok
+99-test_fuzz_quic_lcidm.t ............... ok
+99-test_fuzz_quic_rcidm.t ............... ok
+99-test_fuzz_quic_server.t .............. ok
+99-test_fuzz_quic_srtm.t ................ ok
+99-test_fuzz_server.t ................... ok
+99-test_fuzz_sl-dsa.t ................... ok
+99-test_fuzz_smime.t .................... ok
+99-test_fuzz_v3name.t ................... ok
+99-test_fuzz_x509.t ..................... ok
+
+Test Summary Report
+-------------------
+03-test_params_api.t                  (Wstat: 256 Tests: 1 Failed: 1)
+  Failed test:  1
+  Non-zero exit status: 1
+04-test_bio_dgram.t                   (Wstat: 256 Tests: 1 Failed: 1)
+  Failed test:  1
+  Non-zero exit status: 1
+04-test_params_conversion.t           (Wstat: 256 Tests: 1 Failed: 1)
+  Failed test:  1
+  Non-zero exit status: 1
+20-test_speed.t                       (Wstat: 3072 Tests: 25 Failed: 12)
+  Failed tests:  1, 3, 5-13, 16
+  Non-zero exit status: 12
+Files=349, Tests=4018, 11324 wallclock secs (170.67 usr 20.30 sys + 9684.68 cusr 1151.63 csys = 11027.28 CPU)
+Result: FAIL
+Makefile:3157: recipe for target 'run_tests' failed
+make[2]: *** [run_tests] Error 1
+make[2]: Leaving directory '/work4/src/openssl-3.5.10'
+Makefile:3155: recipe for target '_tests' failed
+make[1]: *** [_tests] Error 2
+make[1]: Leaving directory '/work4/src/openssl-3.5.10'
+Makefile:3153: recipe for target 'tests' failed
+make: *** [tests] Error 2

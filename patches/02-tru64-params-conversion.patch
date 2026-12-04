@@ -1,0 +1,70 @@
+*** test/params_conversion_test.c.before-tru64-strtoimax	Tue Dec  1 23:25:11 2026
+--- /tmp/params_conversion_test.c.public	Fri Dec  4 12:53:06 2026
+***************
+*** 75,81 ****
+              }
+              if (OPENSSL_strcasecmp(pp->value, "invalid") != 0) {
+                  pc->valid_i32 = 1;
+!                 pc->i32 = (int32_t)strtoimax(pp->value, &p, 10);
+              }
+          } else if (OPENSSL_strcasecmp(pp->key, "int64") == 0) {
+              if (def_i64++) {
+--- 75,81 ----
+              }
+              if (OPENSSL_strcasecmp(pp->value, "invalid") != 0) {
+                  pc->valid_i32 = 1;
+!                 pc->i32 = (int32_t)strtol(pp->value, &p, 10);
+              }
+          } else if (OPENSSL_strcasecmp(pp->key, "int64") == 0) {
+              if (def_i64++) {
+***************
+*** 84,90 ****
+              }
+              if (OPENSSL_strcasecmp(pp->value, "invalid") != 0) {
+                  pc->valid_i64 = 1;
+!                 pc->i64 = (int64_t)strtoimax(pp->value, &p, 10);
+              }
+          } else if (OPENSSL_strcasecmp(pp->key, "uint32") == 0) {
+              if (def_u32++) {
+--- 84,90 ----
+              }
+              if (OPENSSL_strcasecmp(pp->value, "invalid") != 0) {
+                  pc->valid_i64 = 1;
+!                 pc->i64 = (int64_t)strtol(pp->value, &p, 10);
+              }
+          } else if (OPENSSL_strcasecmp(pp->key, "uint32") == 0) {
+              if (def_u32++) {
+***************
+*** 93,99 ****
+              }
+              if (OPENSSL_strcasecmp(pp->value, "invalid") != 0) {
+                  pc->valid_u32 = 1;
+!                 pc->u32 = (uint32_t)strtoumax(pp->value, &p, 10);
+              }
+          } else if (OPENSSL_strcasecmp(pp->key, "uint64") == 0) {
+              if (def_u64++) {
+--- 93,99 ----
+              }
+              if (OPENSSL_strcasecmp(pp->value, "invalid") != 0) {
+                  pc->valid_u32 = 1;
+!                 pc->u32 = (uint32_t)strtoul(pp->value, &p, 10);
+              }
+          } else if (OPENSSL_strcasecmp(pp->key, "uint64") == 0) {
+              if (def_u64++) {
+***************
+*** 102,108 ****
+              }
+              if (OPENSSL_strcasecmp(pp->value, "invalid") != 0) {
+                  pc->valid_u64 = 1;
+!                 pc->u64 = (uint64_t)strtoumax(pp->value, &p, 10);
+              }
+          } else if (OPENSSL_strcasecmp(pp->key, "double") == 0) {
+              if (def_d++) {
+--- 102,108 ----
+              }
+              if (OPENSSL_strcasecmp(pp->value, "invalid") != 0) {
+                  pc->valid_u64 = 1;
+!                 pc->u64 = (uint64_t)strtoul(pp->value, &p, 10);
+              }
+          } else if (OPENSSL_strcasecmp(pp->key, "double") == 0) {
+              if (def_d++) {

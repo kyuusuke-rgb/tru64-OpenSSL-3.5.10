@@ -1,0 +1,82 @@
+OpenSSL 3.5.10 / Tru64 UNIX V5.1B / Alpha
+Build Environment
+
+Validated system
+----------------
+Hardware: Physical Alpha600
+CPU class: Alpha EV56
+Operating system: Tru64 UNIX V5.1B
+
+Compiler
+--------
+GCC 4.8.5
+/usr/local/gcc485/bin/gcc
+
+Build tools
+-----------
+Perl 5.20.3
+AR=/usr/ccs/bin/ar
+RANLIB=/usr/ccs/bin/ranlib
+
+OpenSSL source
+--------------
+Version: OpenSSL 3.5.10
+Source tree: /work4/src/openssl-3.5.10
+Configure target: tru64-alpha-gcc
+
+Configuration
+-------------
+no-shared
+--with-rand-seed=devrandom
+--prefix=/usr/local/ssl35
+
+Configure command
+-----------------
+perl ./Configure tru64-alpha-gcc no-shared \
+  --with-rand-seed=devrandom \
+  --prefix=/usr/local/ssl35 \
+  AR=/usr/ccs/bin/ar \
+  RANLIB=/usr/ccs/bin/ranlib
+
+Effective compiler configuration
+--------------------------------
+-std=c9x
+-pthread
+-O3
+-DOPENSSL_PIC
+-D_XOPEN_SOURCE=500
+-D_OSF_SOURCE
+-DOPENSSL_BUILDING_OPENSSL
+-DNDEBUG
+
+Build command
+-------------
+make -j1
+
+Build result
+------------
+Native build completed successfully.
+make rc=0
+
+Installation
+------------
+make install
+
+Install prefix:
+/usr/local/ssl35
+
+Installed version
+-----------------
+OpenSSL 3.5.10 1 Dec 2026
+Library: OpenSSL 3.5.10 1 Dec 2026
+Platform: tru64-alpha-gcc
+
+Existing OpenSSL installations on the validation system
+-------------------------------------------------------
+/usr/local/bin/openssl        OpenSSL 1.1.1
+/usr/local/ssl/bin/openssl    OpenSSL 1.1.1
+/usr/local/ssl3/bin/openssl   OpenSSL 3.1.8
+/usr/local/ssl35/bin/openssl  OpenSSL 3.5.10
+
+The OpenSSL 3.5.10 installation did not replace the existing
+default OpenSSL installation.

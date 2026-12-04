@@ -1,0 +1,19 @@
+*** crypto/ml_kem/ml_kem.c.before-tru64-uintmax	Tue Dec  1 23:25:11 2026
+--- crypto/ml_kem/ml_kem.c	Thu Dec  3 18:20:10 2026
+***************
+*** 26,32 ****
+  #error "Invalid unequal lengths of ML-KEM shared secret and random inputs"
+  #endif
+  
+! #if UINT_MAX < UINT32_MAX
+  #error "Unsupported compiler: sizeof(unsigned int) < sizeof(uint32_t)"
+  #endif
+  
+--- 26,32 ----
+  #error "Invalid unequal lengths of ML-KEM shared secret and random inputs"
+  #endif
+  
+! #if !defined(__osf__) && UINT_MAX < UINT32_MAX
+  #error "Unsupported compiler: sizeof(unsigned int) < sizeof(uint32_t)"
+  #endif
+  
